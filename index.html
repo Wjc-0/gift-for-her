@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💝 Для Вики 💝</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Falling stars background */
+  .stars-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star-float {
+    position: absolute;
+    color: rgba(255, 215, 0, 0.3);
+    animation: floatUp linear infinite;
+    user-select: none;
+    font-size: 14px;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Glow orbs */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.12), transparent);
+    top: -100px; left: -100px;
+    animation: pulseOrb 8s ease-in-out infinite alternate;
+  }
+
+  .glow-orb-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.10), transparent);
+    bottom: -80px; right: -80px;
+    animation: pulseOrb 10s ease-in-out infinite alternate-reverse;
+  }
+
+  .glow-orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255, 180, 50, 0.08), transparent);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulseOrb 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseOrb {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+    100% { transform: scale(1.3) translate(30px, -30px); opacity: 1; }
+  }
+
+  /* Main container */
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+  }
+
+  .gift-card {
+    background: rgba(20, 20, 30, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 40px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(255, 215, 0, 0.05);
+    text-align: center;
+    transition: all 0.5s ease;
+  }
+
+  /* Step 1: Gift intro */
+  .gift-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .gift-emoji {
+    font-size: 72px;
+    animation: giftBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .gift-emoji:hover { transform: scale(1.1); }
+
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .gift-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #f1d78c;
+    text-shadow: 0 0 30px rgba(241, 215, 140, 0.2);
+    letter-spacing: 2px;
+  }
+
+  .gift-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: -5px;
+  }
+
+  .open-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1a1a1a;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 30px rgba(251, 191, 36, 0.35);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .open-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(251, 191, 36, 0.5);
+  }
+
+  .open-btn:active { transform: translateY(0); }
+
+  /* Step 2: Are you Vika? */
+  .step-question {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .step-question.active { display: flex; animation: fadeInUp 0.6s ease; }
+
+  .sparkle-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .question-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  .btn-yes, .btn-no {
+    padding: 12px 40px;
+    border-radius: 50px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #1a1a1a;
+    box-shadow: 0 6px 25px rgba(245, 158, 11, 0.35);
+  }
+
+  .btn-yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 35px rgba(245, 158, 11, 0.5);
+  }
+
+  .btn-no {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .btn-no:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Step 3: Sun compliment */
+  .step-message {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .step-message.active { display: flex; animation: fadeInUp 0.6s ease; }
+
+  .compliment-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #fbbf24;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    line-height: 1.5;
+  }
+
+  .message-input-wrapper {
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+  }
+
+  .message-input {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 15px;
+    font-family: 'Playfair Display', serif;
+    outline: none;
+    transition: all 0.3s;
+    resize: none;
+    min-height: 50px;
+  }
+
+  .message-input:focus {
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .message-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .send-btn {
+    margin-top: 5px;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1a1a1a;
+    border: none;
+    padding: 12px 45px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 25px rgba(251, 191, 36, 0.3);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .send-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(251, 191, 36, 0.45);
+  }
+
+  /* Step 4: Final reveal */
+  .step-final {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-final.active { display: flex; animation: fadeInUp 0.8s ease; }
+
+  .final-sun {
+    font-size: 80px;
+    animation: sunPulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px rgba(255, 200, 50, 0.5));
+  }
+
+  @keyframes sunPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    50% { transform: scale(1) rotate(0deg); }
+    75% { transform: scale(1.1) rotate(-5deg); }
+  }
+
+  .final-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #fbbf24;
+    text-shadow: 0 0 40px rgba(251, 191, 36, 0.3);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  .final-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  .final-hearts {
+    margin-top: 10px;
+    font-size: 20px;
+    letter-spacing: 8px;
+    animation: heartsGlow 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes heartsGlow {
+    0% { opacity: 0.5; filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.3)); }
+    100% { opacity: 1; filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6)); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Russian text support */
+  .russian-note {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  @media (max-width: 480px) {
+    .gift-card { padding: 30px 20px; }
+    .gift-title { font-size: 28px; }
+    .sparkle-text { font-size: 22px; }
+    .compliment-text { font-size: 20px; }
+    .final-text { font-size: 24px; }
+    .btn-yes, .btn-no { padding: 10px 30px; font-size: 16px; }
+    .gift-emoji { font-size: 56px; }
+    .final-sun { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating stars background -->
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- Glow orbs -->
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+<div class="glow-orb glow-orb-3"></div>
+
+<div class="container">
+  <div class="gift-card" id="giftCard">
+
+    <!-- STEP 1: Gift Intro -->
+    <div class="gift-intro" id="stepIntro">
+      <div class="gift-emoji" id="giftEmoji">🎁</div>
+      <div class="gift-title">Для Вики</div>
+      <div class="gift-sub">— этот подарок только для тебя —</div>
+      <button class="open-btn" id="openBtn">✨ Открыть ✨</button>
+    </div>
+
+    <!-- STEP 2: Are you Vika? -->
+    <div class="step-question" id="stepQuestion">
+      <div class="sparkle-text">💫 Ты — Вика? 💫</div>
+      <div class="question-buttons">
+        <button class="btn-yes" id="btnYes">✨ Да ✨</button>
+        <button class="btn-no" id="btnNo">Нет</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Sun compliment -->
+    <div class="step-message" id="stepMessage">
+      <div class="compliment-text">☀️ Ты знаешь, что ты — солнце?<br>Потому что ты самая близкая звезда к моему сердцу. ☀️</div>
+      <div class="message-input-wrapper">
+        <input class="message-input" id="messageInput" type="text" placeholder="Напиши что-нибудь..." autocomplete="off">
+      </div>
+      <button class="send-btn" id="sendBtn">💌 Отправить 💌</button>
+    </div>
+
+    <!-- STEP 4: Final -->
+    <div class="step-final" id="stepFinal">
+      <div class="final-sun">☀️</div>
+      <div class="final-text">Я люблю тебя, Вика ❤️</div>
+      <div class="final-sub">Ты — свет моей жизни</div>
+      <div class="final-hearts">💛 ✨ 💛 ✨ 💛</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== FLOATING STARS =====
+(function() {
+  const bg = document.getElementById('starsBg');
+  const stars = ['✦', '✧', '⋆', '★', '☆', '✶', '✷'];
+  for (let i = 0; i < 35; i++) {
+    const el = document.createElement('div');
+    el.className = 'star-float';
+    el.textContent = stars[Math.floor(Math.random() * stars.length)];
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.fontSize = (8 + Math.random() * 16) + 'px';
+    el.style.animationDuration = (15 + Math.random() * 25) + 's';
+    el.style.animationDelay = (Math.random() * 30) + 's';
+    bg.appendChild(el);
+  }
+})();
+
+// ===== UI FLOW =====
+const stepIntro = document.getElementById('stepIntro');
+const stepQuestion = document.getElementById('stepQuestion');
+const stepMessage = document.getElementById('stepMessage');
+const stepFinal = document.getElementById('stepFinal');
+
+document.getElementById('openBtn').addEventListener('click', () => {
+  stepIntro.style.display = 'none';
+  stepQuestion.classList.add('active');
+});
+
+// No button runs away playfully
+const btnNo = document.getElementById('btnNo');
+btnNo.addEventListener('mouseover', () => {
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 80);
+  btnNo.style.position = 'fixed';
+  btnNo.style.left = x + 'px';
+  btnNo.style.top = y + 'px';
+  btnNo.style.zIndex = '999';
+});
+btnNo.addEventListener('click', () => {
+  btnNo.style.position = 'relative';
+  btnNo.style.left = 'auto';
+  btnNo.style.top = 'auto';
+  btnNo.style.zIndex = '1';
+});
+
+document.getElementById('btnYes').addEventListener('click', () => {
+  stepQuestion.classList.remove('active');
+  stepMessage.classList.add('active');
+  document.getElementById('messageInput').focus();
+});
+
+document.getElementById('sendBtn').addEventListener('click', () => {
+  stepMessage.classList.remove('active');
+  stepFinal.classList.add('active');
+});
+
+// Enter key to send
+document.getElementById('messageInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('sendBtn').click();
+  }
+});
+</script>
+</body>
+</html>
